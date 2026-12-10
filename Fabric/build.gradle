@@ -11,6 +11,40 @@ base {
     archivesName = "${mod_name}-fabric-${minecraft_version}"
 }
 
+repositories {
+    // Cloth Config
+    maven { url "https://maven.shedaniel.me/" }
+    maven { url "https://maven.terraformersmc.com/releases/" }
+    // Pehkui
+    maven { url "https://jitpack.io" }
+    // Cardinal Components, Trinkets
+    maven {
+        name = "Ladysnake Mods"
+        url = 'https://maven.ladysnake.org/releases'
+    }
+    // Trinkets, EMI
+    maven {
+        name = "Sleeping Town"
+        url = "https://repo.sleeping.town/"
+    }
+    // Reach Entity Attributes
+    maven {
+        url "https://maven.jamieswhiteshirt.com/libs-release"
+        content {
+            includeGroup "com.jamieswhiteshirt"
+        }
+    }
+    // Serialization Hooks
+    maven { url "https://mvn.devos.one/snapshots/" }
+    // Gravity API
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
@@ -19,6 +53,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
     implementation project(":Common")
+
+    modImplementation("at.petra-k.hexcasting:hexcasting-fabric-${minecraft_version}:${hexcasting_version}")
 }
 
 loom {
